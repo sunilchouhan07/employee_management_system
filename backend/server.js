@@ -67,3 +67,14 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+const server = app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+
+process.on('SIGTERM', () => {
+    console.log('SIGTERM received: closing HTTP server and DB pool');
+    server.close(() => {
+        pool.end(() => process.exit(0));
+    });
+});

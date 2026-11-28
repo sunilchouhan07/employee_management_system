@@ -4,35 +4,35 @@ on:
   push:
     branches:
       - main
-    # paths:
-    #   - 'backend/**'
-    #   - 'frontend/**'
-    #   - 'database/**'
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'database/**'
+      - '.github/workflows/ci-gitops.yaml'
 
 env:
   BACKEND_IMAGE: sunilchouha/ems-backend
   FRONTEND_IMAGE: sunilchouha/ems-frontend
   GITOPS_REPO: sunilchouhan07/AutoHealOps-GitOps
-  DOCKERHUB_USERNAME: sunilchouha
 
 jobs:
   build-and-update-gitops:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout application code 
+      - name: Checkout application code
         uses: actions/checkout@v4
 
-      - name: Set short commit SHA 
+      - name: Set short commit SHA
         id: vars
-        run: echo "sha_short=${GITHUB_SHA::7}" >> "GITHUB_OUTPUT"
+        run: echo "sha_short=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
-        with: 
-          username: ${{ env.DOCKERHUB_USERNAME }}
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
       - name: Build and push Backend image
@@ -41,7 +41,7 @@ jobs:
           context: ./backend
           push: true
           tags: |
-            ${{ env.BACKEND_IMAGE }}:${{ steps.vars.output.sha_short }}
+            ${{ env.BACKEND_IMAGE }}:${{ steps.vars.outputs.sha_short }}
             ${{ env.BACKEND_IMAGE }}:latest
 
       - name: Build and push Frontend image
@@ -50,12 +50,13 @@ jobs:
           context: ./frontend
           push: true
           tags: |
-            ${{ env.FRONTEND_IMAGE }}:${{ steps.vars.output.sha_short }}
+            ${{ env.FRONTEND_IMAGE }}:${{ steps.vars.outputs.sha_short }}
             ${{ env.FRONTEND_IMAGE }}:latest
 
       - name: Update image tags in AutoHealOps-GitOps (dev)
         run: |
           git clone https://x-access-token:${{ secrets.GITOPS_PAT }}@github.com/${{ env.GITOPS_REPO }}.git gitops
+          cd gitops
           yq -i '.backend.image.tag = "${{ steps.vars.outputs.sha_short }}"' charts/ems/values-dev.yaml
           yq -i '.frontend.image.tag = "${{ steps.vars.outputs.sha_short }}"' charts/ems/values-dev.yaml
           git config user.name "github-actions[bot]"

@@ -4,10 +4,10 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'backend/**'
-      - 'frontend/**'
-      - 'database/**'
+    # paths:
+    #   - 'backend/**'
+    #   - 'frontend/**'
+    #   - 'database/**'
 
 env:
   BACKEND_IMAGE: sunilchouha/ems-backend

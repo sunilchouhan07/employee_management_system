@@ -54,7 +54,7 @@ jobs:
 
       - name: Update image tags in AutoHealOps-GitOps (dev)
         run: |
-          git clone https://x-access-token:${{ .secrets.GITOPS_PAT }}@github.com/${{ env.GITOPS_REPO }}.git gitops
+          git clone https://x-access-token:${{ secrets.GITOPS_PAT }}@github.com/${{ env.GITOPS_REPO }}.git gitops
           yq -i '.backend.image.tag = "${{ steps.vars.outputs.sha_short }}"' charts/ems/values-dev.yaml
           yq -i '.frontend.image.tag = "${{ steps.vars.outputs.sha_short }}"' charts/ems/values-dev.yaml
           git config user.name "github-actions[bot]"

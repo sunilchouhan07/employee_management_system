@@ -10,12 +10,12 @@ permissions:
   id-token: write 
 
 env:
-  AWS_REGION: ap-south-1 
+  AWS_REGION: us-east-1
   PROJECT: ems
   ENVIRONMENT: dev 
-  BACKEND_S3_BUCKET: ems-dev-artifacts-2026
-  FRONTEND_S3_BUCKET: ems-dev-ems-bucket
-  SSM_PARAMETER: /app/ems-dev/backend/current-version
+  BACKEND_S3_BUCKET: ems-default-artifacts-2026
+  FRONTEND_S3_BUCKET: ems-default-ems-bucket
+  SSM_PARAMETER: /app/ems-default/backend/current-version
 
 jobs:
   # ============================================================

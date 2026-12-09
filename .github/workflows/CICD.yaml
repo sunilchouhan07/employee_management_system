@@ -97,8 +97,8 @@ jobs:
       - name: Verify deployment package
         run: |
           echo "Backend: "
-          ls -lh "employee-backend-${VERSION}.zip"
-          unzip -l "employee-backend-${VERSION}.zip" | head -30
+          ls -lh "employee-backend-v9.zip"
+          unzip -l "employee-backend-v9.zip" | head -30
 
           echo "Frontend: "
           ls -lah frontend/build

@@ -65,7 +65,7 @@ jobs:
       - name: Create backend deployment package
         working-directory: backend
         run: |
-          zip -r "../employee-backend-${VERSION}.zip" . \
+          zip -r "../employee-backend-v9.zip" . \
             -x "node_modules/*" \
               ".env" \
               "*.log" \
@@ -126,8 +126,8 @@ jobs:
       - name: Upload backend artifact to S3
         run: |
           aws s3 cp \
-            "employee-backend-${VERSION}.zip" \
-            "s3://${BACKEND_S3_BUCKET}/backend/employee-backend-${VERSION}.zip" \
+            "employee-backend-v9.zip" \
+            "s3://${BACKEND_S3_BUCKET}/backend/employee-backend-v9.zip" \
             --region "${AWS_REGION}"
 
       - name: Upload frontend build
